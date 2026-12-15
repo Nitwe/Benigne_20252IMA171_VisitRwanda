@@ -162,3 +162,125 @@ The proposed five-table design organizes booking information into related entiti
 | Duplicate Records | Not checked |
 
 The dataset contains missing values in several columns. These will be considered during the database design and data-cleaning process.
+
+# Normalization Example Using Actual Dataset Records
+
+The following three records were selected from the original Hotel Booking Demand dataset.
+
+## 1. Unnormalized Form (UNF)
+
+The original dataset contains booking information, including hotel, country, room type, meal plan, and reservation details.
+
+| Hotel | Country | Meal | Reserved Room | Assigned Room | Lead Time |
+|---|---|---|---|---|---:|
+| Resort Hotel | PRT | BB | C | C | 342 |
+| Resort Hotel | PRT | BB | C | C | 737 |
+| Resort Hotel | GBR | BB | A | C | 7 |
+
+## 2. First Normal Form (1NF)
+
+The records are in 1NF because each field contains a single value, and each row represents one booking.
+
+| Booking ID | Hotel | Country | Meal | Reserved Room | Assigned Room | Lead Time |
+|---:|---|---|---|---|---|---:|
+| 1 | Resort Hotel | PRT | BB | C | C | 342 |
+| 2 | Resort Hotel | PRT | BB | C | C | 737 |
+| 3 | Resort Hotel | GBR | BB | A | C | 7 |
+
+## 3. Second Normal Form (2NF)
+
+A unique Booking ID identifies each booking. Hotel, country, meal plan, and room information are separated into their respective entities to reduce repeated descriptive data.
+
+## 4. Third Normal Form (3NF)
+
+The final design separates the data into five related tables.
+
+**HOTEL**
+
+| hotel_id | hotel_name |
+|---:|---|
+| 1 | Resort Hotel |
+
+**COUNTRY**
+
+| country_id | country_code |
+|---:|---|
+| 1 | PRT |
+| 2 | GBR |
+
+**ROOM_TYPE**
+
+| room_type_id | room_type_code |
+|---:|---|
+| 1 | C |
+| 2 | A |
+
+**MEAL_PLAN**
+
+| meal_plan_id | meal_code |
+|---:|---|
+| 1 | BB |
+
+**BOOKING**
+
+| booking_id | hotel_id | country_id | meal_plan_id | reserved_room_type_id | assigned_room_type_id | lead_time |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 1 | 1 | 342 |
+| 2 | 1 | 1 | 1 | 1 | 1 | 737 |
+| 3 | 1 | 2 | 1 | 2 | 1 | 7 |
+
+## Explanation of Normalization
+
+- **UNF to 1NF:** Ensured that each field contains one atomic value and each booking has its own row.
+- **1NF to 2NF:** Used Booking ID as the primary key and separated descriptive information into related entities.
+- **2NF to 3NF:** Removed repeated descriptive information by storing hotel, country, room type, and meal plan details in separate tables and referencing them through foreign keys.
+
+The final design contains five related tables: HOTEL, COUNTRY, ROOM_TYPE, MEAL_PLAN, and BOOKING.
+
+## 5. Functional Dependencies
+
+The following functional dependencies identify how attributes depend on primary keys:
+
+| Table | Functional Dependency |
+|---|---|
+| HOTEL | hotel_id → hotel_name |
+| COUNTRY | country_id → country_code |
+| ROOM_TYPE | room_type_id → room_type_code |
+| MEAL_PLAN | meal_plan_id → meal_code |
+| BOOKING | booking_id → all other booking attributes |
+
+Each primary key uniquely identifies its corresponding record.
+
+## 6. Field Mapping
+
+The original dataset fields are mapped to the normalized tables as follows:
+
+| Original Dataset Field | Target Table | Target Column |
+|---|---|---|
+| hotel | HOTEL | hotel_name |
+| country | COUNTRY | country_code |
+| reserved_room_type | ROOM_TYPE | room_type_code |
+| assigned_room_type | ROOM_TYPE | room_type_code |
+| meal | MEAL_PLAN | meal_code |
+| is_canceled | BOOKING | is_canceled |
+| lead_time | BOOKING | lead_time |
+| arrival_date_year | BOOKING | arrival_date_year |
+| arrival_date_month | BOOKING | arrival_date_month |
+| arrival_date_week_number | BOOKING | arrival_date_week_number |
+| arrival_date_day_of_month | BOOKING | arrival_date_day_of_month |
+| stays_in_weekend_nights | BOOKING | stays_in_weekend_nights |
+| stays_in_week_nights | BOOKING | stays_in_week_nights |
+| adults, children, babies | BOOKING | adults, children, babies |
+| market_segment | BOOKING | market_segment |
+| distribution_channel | BOOKING | distribution_channel |
+| is_repeated_guest | BOOKING | is_repeated_guest |
+| previous_cancellations | BOOKING | previous_cancellations |
+| previous_bookings_not_canceled | BOOKING | previous_bookings_not_canceled |
+| booking_changes | BOOKING | booking_changes |
+| deposit_type | BOOKING | deposit_type |
+| agent, company | BOOKING | agent, company |
+| days_in_waiting_list | BOOKING | days_in_waiting_list |
+| customer_type | BOOKING | customer_type |
+| adr | BOOKING | adr |
+| required_car_parking_spaces | BOOKING | required_car_parking_spaces |
+| total_of_special_requests | BOOKING | total
