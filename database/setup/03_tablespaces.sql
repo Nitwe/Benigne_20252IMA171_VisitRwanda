@@ -17,12 +17,3 @@ AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
 CREATE TEMPORARY TABLESPACE vrw_temp
 TEMPFILE SIZE 50M
 AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
-
--- Set default and temporary tablespaces
-ALTER USER benigne_admin
-DEFAULT TABLESPACE vrw_data
-TEMPORARY TABLESPACE vrw_temp;
-
--- Set unlimited quotas
-ALTER USER benigne_admin QUOTA UNLIMITED ON vrw_data;
-ALTER USER benigne_admin QUOTA UNLIMITED ON vrw_idx;
