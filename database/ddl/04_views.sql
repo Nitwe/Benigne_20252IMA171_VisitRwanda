@@ -1,0 +1,36 @@
+-- Project: VisitRwanda
+-- Student: Shimwa Nitwe Bénigne
+-- Student ID: 20252IMA171
+-- Group: I
+-- Phase IV: Views
+
+-- View 1: Booking details
+CREATE OR REPLACE VIEW vw_booking_details AS
+SELECT
+    b.BOOKING_ID,
+    v.FIRST_NAME,
+    v.LAST_NAME,
+    s.SERVICE_NAME,
+    b.BOOKING_DATE,
+    b.VISIT_DATE,
+    b.NUMBER_OF_PEOPLE,
+    b.TOTAL_AMOUNT,
+    b.BOOKING_STATUS
+FROM BOOKINGS b
+JOIN VISITORS v ON b.VISITOR_ID = v.VISITOR_ID
+JOIN TOURISM_SERVICES s ON b.SERVICE_ID = s.SERVICE_ID;
+
+-- View 2: Booking summary
+CREATE OR REPLACE VIEW vw_booking_summary AS
+SELECT
+    BOOKING_STATUS,
+    COUNT(*) AS TOTAL_BOOKINGS,
+    SUM(TOTAL_AMOUNT) AS TOTAL_REVENUE
+FROM BOOKINGS
+GROUP BY BOOKING_STATUS;
+
+-- View 3: Protected visitor view
+CREATE OR REPLACE VIEW vw_visitor_names AS
+SELECT VISITOR_ID, FIRST_NAME, LAST_NAME
+FROM VISITORS
+WITH READ ONLY;
