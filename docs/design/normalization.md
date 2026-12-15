@@ -149,3 +149,16 @@ The original hotel, country, room and meal values will be replaced by their corr
 ## 8. Conclusion
 
 The proposed five-table design organizes booking information into related entities. It reduces unnecessary repetition, establishes primary and foreign keys, and provides a structured foundation for implementing the VisitRwanda database.
+
+## Data Quality Checks
+
+| Check | Result |
+|---|---:|
+| Total Records | 119,390 |
+| Missing Country Values | 488 |
+| Missing Children Values | 0 |
+| Missing Agent Values | 16,340 |
+| Missing Company Values | 112,593 |
+| Duplicate Records | Not checked |
+
+The dataset contains missing values in several columns. These will be considered during the database design and data-cleaning process.
