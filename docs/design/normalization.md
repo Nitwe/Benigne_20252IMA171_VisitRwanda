@@ -284,3 +284,31 @@ The original dataset fields are mapped to the normalized tables as follows:
 | adr | BOOKING | adr |
 | required_car_parking_spaces | BOOKING | required_car_parking_spaces |
 | total_of_special_requests | BOOKING | total
+
+## 7. Functional Dependencies and Table Splitting
+
+The original booking records contain repeated descriptive values. These were separated to reduce duplication and improve data consistency.
+
+| Original Data | New Table | Reason for Separation |
+|---|---|---|
+| Hotel name | HOTEL | Avoid repeating hotel information |
+| Country code | COUNTRY | Avoid repeating country information |
+| Room type codes | ROOM_TYPE | Store room types once and reference them |
+| Meal codes | MEAL_PLAN | Avoid repeating meal descriptions |
+| Booking details | BOOKING | Keep individual booking transactions together |
+
+### Normalization Dependencies
+
+- HOTEL: hotel_id → hotel_name
+- COUNTRY: country_id → country_code
+- ROOM_TYPE: room_type_id → room_type_code
+- MEAL_PLAN: meal_plan_id → meal_code
+- BOOKING: booking_id → all other booking attributes
+
+### Type Conversion and Missing Values
+
+- Numeric values will be stored using appropriate numeric database types.
+- Date values will be converted into DATE values where applicable.
+- Text values will use character database types.
+- Missing values will be represented as NULL where appropriate.
+- The original raw dataset remains unchanged.
