@@ -1,0 +1,29 @@
+-- Project: VisitRwanda
+-- Student: Shimwa Nitwe Bénigne
+-- Student ID: 20252IMA171
+-- Group: I
+-- Phase IV: Constraint Tests
+
+-- Check primary key and foreign key constraints
+SELECT TABLE_NAME, CONSTRAINT_NAME, CONSTRAINT_TYPE, STATUS, VALIDATED
+FROM USER_CONSTRAINTS
+WHERE TABLE_NAME IN (
+    'VISITORS',
+    'DESTINATIONS',
+    'TOURISM_SERVICES',
+    'BOOKINGS',
+    'TOURISM_STATISTICS'
+)
+ORDER BY TABLE_NAME, CONSTRAINT_TYPE;
+
+-- Check for duplicate visitor IDs
+SELECT VISITOR_ID, COUNT(*)
+FROM VISITORS
+GROUP BY VISITOR_ID
+HAVING COUNT(*) > 1;
+
+-- Check for bookings with missing visitors
+SELECT b.BOOKING_ID
+FROM BOOKINGS b
+LEFT JOIN VISITORS v ON b.VISITOR_ID = v.VISITOR_ID
+WHERE v.VISITOR_ID IS NULL;
