@@ -1,27 +1,17 @@
--- Project: VisitRwanda
 -- Student: Shimwa Nitwe Bénigne
--- Student ID: 20252IMA171
+-- ID: 20252IMA171
 -- Group: I
--- Phase IV: Constraint Tests
+-- Project: VisitRwanda
+-- Purpose: Demonstrate constraint enforcement
 
--- Check primary keys and foreign keys
-SELECT TABLE_NAME, CONSTRAINT_NAME, CONSTRAINT_TYPE,
-       STATUS, VALIDATED
-FROM USER_CONSTRAINTS
-WHERE TABLE_NAME IN (
-    'VISITORS','DESTINATIONS','TOURISM_SERVICES',
-    'BOOKINGS','TOURISM_STATISTICS'
+-- Test 1: NOT NULL constraint
+INSERT INTO VISITORS (
+    VISITOR_ID, FIRST_NAME, LAST_NAME
 )
-ORDER BY TABLE_NAME;
+VALUES (999999, NULL, 'Test');
 
--- Check for orphan bookings
-SELECT COUNT(*) AS ORPHAN_BOOKINGS
-FROM BOOKINGS b
-WHERE NOT EXISTS (
-    SELECT 1 FROM VISITORS v
-    WHERE v.VISITOR_ID = b.VISITOR_ID
+-- Test 2: Foreign key constraint
+INSERT INTO BOOKINGS (
+    VISITOR_ID, SERVICE_ID, VISIT_DATE
 )
-OR NOT EXISTS (
-    SELECT 1 FROM TOURISM_SERVICES s
-    WHERE s.SERVICE_ID = b.SERVICE_ID
-);
+VALUES (999999, 1, SYSDATE);
