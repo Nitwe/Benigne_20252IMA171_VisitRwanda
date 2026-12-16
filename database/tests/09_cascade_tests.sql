@@ -2,26 +2,22 @@
 -- Student: Shimwa Nitwe Bénigne
 -- Student ID: 20252IMA171
 -- Group: I
--- Phase IV: Delete Rule Tests
+-- Phase IV: Foreign Key Delete Rules
 
--- Inspect foreign key delete rules
 SELECT
-    c.CONSTRAINT_NAME,
-    c.TABLE_NAME,
-    c.R_CONSTRAINT_NAME,
-    c.DELETE_RULE
-FROM USER_CONSTRAINTS c
-WHERE c.CONSTRAINT_TYPE = 'R'
-AND c.TABLE_NAME IN (
-    'TOURISM_SERVICES',
-    'BOOKINGS'
-);
+    CONSTRAINT_NAME,
+    TABLE_NAME,
+    DELETE_RULE,
+    STATUS,
+    VALIDATED
+FROM USER_CONSTRAINTS
+WHERE CONSTRAINT_NAME IN (
+    'FK_BOOKING_VISITOR',
+    'FK_BOOKING_SERVICE',
+    'FK_SERVICE_DESTINATION'
+)
+ORDER BY CONSTRAINT_NAME;
 
--- Check relationships before testing deletion
-SELECT COUNT(*) AS TOTAL_BOOKINGS FROM BOOKINGS;
-SELECT COUNT(*) AS TOTAL_SERVICES FROM TOURISM_SERVICES;
-SELECT COUNT(*) AS TOTAL_VISITORS FROM VISITORS;
-
--- Actual CASCADE and SET NULL tests
--- must be performed after the corresponding
--- foreign key constraints are configured.
+-- FK_BOOKING_VISITOR: ON DELETE CASCADE
+-- FK_SERVICE_DESTINATION: ON DELETE SET NULL
+-- FK_BOOKING_SERVICE: NO ACTION
