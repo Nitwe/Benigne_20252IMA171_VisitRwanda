@@ -1,60 +1,139 @@
+# VisitRwanda – Tourism Booking Database System
 
-# VisitRwanda
+## 1. Project Information
 
-## Student Information
-- Student Name: Benigne [Shimwa Nitwe Benigne]
-- Student ID: [20252IMA171]
-- Course: INSY 8311 – Database Development with PL/SQL
-- Instructor: Eric Maniraguha
-- University: Adventist University of Central Africa (AUCA)
+- **Student:** Shimwa Nitwe Bénigne
+- **Student ID:** 20252IMA171
+- **Group:** I
+- **Course:** INSY 8311 – Database Development with PL/SQL
+- **Instructor:** Eric Maniraguha
+- **Project:** VisitRwanda
 
-## Project Description
-VisitRwanda is a database-driven system designed to manage tourism information, destinations, visitor statistics and booking records.
+## 2. Project Overview
 
-## Objectives
-1. Manage visitor information.
-2. Organize tourism destinations.
-3. Record accommodation and booking information.
-4. Manage booking and payment records.
-5. Generate tourism statistics and reports.
+VisitRwanda is a tourism booking database system designed to manage visitors, tourist destinations, tourism services, bookings, and tourism statistics.
 
-## Planned Database Tables
-- VISITOR
-- DESTINATION
-- ACCOMMODATION
-- BOOKING
-- BOOKING_DETAILS
-- PAYMENT
-- TOURISM_STATISTICS
-- COUNTRY
+The system organizes tourism information and supports booking management, reporting, and data analysis using Oracle SQL and PL/SQL.
 
-## Technologies
-- Oracle Database
-- SQL
-- PL/SQL
-- Oracle SQL Developer
-- Oracle APEX
-- GitHub
+## 3. Problem Statement
 
-## Innovation
-An Oracle APEX dashboard with automated booking management and tourism analytics.
+Tourism booking information needs to be organized and managed efficiently. Poorly structured records can make it difficult to manage visitors, services, bookings, and generate useful reports.
 
-## Project Documentation
-Research, proposal, presentation and data files are stored in the project folders.
+VisitRwanda addresses this problem through a relational database system.
 
-## Phase I – Business Process Modeling
+## 4. Project Objectives
 
-### Business Process
-The VisitRwanda system manages tourist park bookings, availability checks, payments, and booking confirmations.
+- Manage visitor information.
+- Store tourism destinations and services.
+- Record and manage bookings.
+- Generate tourism statistics.
+- Apply database constraints and relationships.
+- Use PL/SQL procedures, functions, packages, and triggers.
+- Improve data security and auditing.
 
-### Actors
-- Tourist
-- Booking System
-- Payment Service
-- Booking Officer
+## 5. Business Process
 
-### Deliverables
-- [Booking Process Diagram](docs/business_process/Booking_Process.drawio)
-- [Business Process Explanation](docs/business_process/VisitRwanda_Business_Process_Explanation.pdf)
+The booking process involves:
 
-The diagram was created using diagrams.net.
+1. Tourist
+2. Booking System
+3. Payment Service
+4. Booking Officer
+
+Business process documents:
+
+- `docs/business_process/Booking_Process.drawio`
+- `docs/business_process/VisitRwanda_Business_Process_Explanation.pdf`
+
+## 6. Database Design
+
+The database contains five main tables:
+
+| Table | Purpose |
+|---|---|
+| VISITORS | Stores visitor information |
+| DESTINATIONS | Stores tourism destinations |
+| TOURISM_SERVICES | Stores available tourism services |
+| BOOKINGS | Stores visitor bookings |
+| TOURISM_STATISTICS | Stores tourism statistics |
+
+Database design documents and ERD: `docs/design/`
+
+## 7. Database Implementation
+
+The project uses Oracle SQL and PL/SQL.
+
+Database implementation includes:
+- Tables and relationships.
+- Primary and foreign keys.
+- Constraints.
+- Indexes.
+- Views.
+- Data validation.
+- Staging table preparation.
+
+## 8. PL/SQL Implementation
+
+The project includes:
+
+### Procedures
+- UPDATE_VISITOR_CONTACT
+- UPDATE_BOOKING_STATUS
+- UPDATE_SERVICE_PRICE
+
+### Functions
+- GET_VISITOR_BOOKINGS
+- GET_VISITOR_SPENDING
+- GET_TOTAL_REVENUE
+
+### Package
+- VR_BOOKING_PACKAGE
+
+### Cursor
+- DISPLAY_BOOKING_REPORT
+
+### Analytical Functions
+- ROW_NUMBER()
+- RANK()
+- DENSE_RANK()
+- SUM() OVER()
+
+More details are available in `plsql/README.md`.
+
+## 9. Security and Auditing
+
+Security implementation includes:
+- Weekday restrictions on booking modifications.
+- Audit logging of denied booking operations.
+- SQL injection protection through parameterized SQL.
+
+The separate database-user privilege test is restricted by Oracle Live SQL permissions.
+
+## 10. Execution Environment
+
+The project was developed and tested using Oracle Live SQL.
+
+**Important limitation:** Oracle Live SQL does not provide the user's own administrable PDB or the permissions needed to create separate database users. Therefore, the own-PDB demonstration requirement remains unresolved.
+
+## 11. Innovation
+
+The planned innovation component is an interactive tourism analytics dashboard connected to the Oracle database.
+
+Implementation and live database connection remain pending.
+
+## 12. Challenges
+
+- Restricted database administration permissions in Oracle Live SQL.
+- Inability to create a personal PDB in the available environment.
+- Limited access to database-user and privilege-management features.
+
+## 13. Future Improvements
+
+- Deploy the project on an administrable Oracle PDB.
+- Connect an interactive dashboard to the database.
+- Expand tourism analytics and reporting.
+- Implement additional database access controls.
+
+## 14. References
+
+Add the actual sources used for the dataset, database design, Oracle documentation, and other project research here in APA format.
