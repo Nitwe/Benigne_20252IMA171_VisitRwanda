@@ -2,15 +2,18 @@
 -- Student: Shimwa Nitwe Bénigne
 -- Student ID: 20252IMA171
 -- Group: I
--- Phase IV: Table Creation
-
--- Existing tables in Oracle Live SQL:
--- VISITORS
--- DESTINATIONS
--- TOURISM_SERVICES
--- BOOKINGS
--- TOURISM_STATISTICS
-
--- These tables are already created in the working schema.
--- This file documents the table creation phase.
--- Do not rerun CREATE TABLE statements in the existing schema.
+-- Phase IV: Table Structure
+--
+-- The five project tables were created previously
+-- in Oracle Live SQL. This file documents their
+-- names and creation order.
+--
+-- Creation order:
+-- 1. VISITORS
+-- 2. DESTINATIONS
+-- 3. TOURISM_SERVICES
+-- 4. BOOKINGS
+-- 5. TOURISM_STATISTICS
+--
+-- Tables already exist in the Oracle schema.
+-- Do not execute duplicate CREATE TABLE statements.
