@@ -69,3 +69,23 @@ BEGIN
     END IF;
 END;
 /
+-- 4. Safe visitor search to prevent SQL injection
+
+CREATE OR REPLACE PROCEDURE VR_SAFE_VISITOR_SEARCH (
+    P_NAME IN VARCHAR2
+)
+AS
+BEGIN
+    FOR V IN (
+        SELECT VISITOR_ID, FIRST_NAME, LAST_NAME
+        FROM VISITORS
+        WHERE FIRST_NAME = P_NAME
+    )
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            V.VISITOR_ID || ' - ' ||
+            V.FIRST_NAME || ' ' || V.LAST_NAME
+        );
+    END LOOP;
+END;
+/
