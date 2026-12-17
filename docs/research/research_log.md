@@ -1,42 +1,45 @@
-# VisitRwanda – Research Log
+# VisitRwanda Research Log
 
-## 1. Project Title
-VisitRwanda: Tourism Statistics and Booking Records Management System.
+## 1. Research Purpose
+The research supports the development of a tourism database system for organizing visitor information, destinations, tourism services, bookings and tourism statistics.
 
-## 2. Research Purpose
-To understand Rwanda's tourism sector, tourism information management, visitor records, destinations, booking processes and database technologies.
+## 2. Research Sources
 
-## 3. Research Sources
+| Source | Purpose |
+|---|---|
+| Rwanda Development Board (RDB) | Background information on Rwanda's tourism sector. |
+| National Institute of Statistics of Rwanda (NISR) | Reference for official statistical information. |
+| Visit Rwanda | Reference for Rwanda tourism destinations and experiences. |
+| Oracle Database Documentation | Guidance on SQL, PL/SQL, database objects and constraints. |
+| Hotel Booking Demand Dataset | Sample booking data used for research and testing. |
 
-| No. | Source | Research Area | Contribution to Project |
-|---|---|---|---|
-| 1 | National Institute of Statistics of Rwanda | Official statistics | Reference for Rwanda's statistical information and tourism reporting context. |
-| 2 | Rwanda Development Board | Tourism development | Reference for Rwanda's tourism sector and development priorities. |
-| 3 | Visit Rwanda | Destinations and tourism services | Reference for tourism destinations and visitor-facing information. |
-| 4 | Oracle Documentation | Database technology | Technical reference for Oracle SQL, PL/SQL and database implementation. |
+## 3. Key Research Findings
+- Tourism systems need organized records for visitors, destinations, services and bookings.
+- Relational databases help maintain structured information and relationships between records.
+- Primary keys and foreign keys help maintain data integrity.
+- PL/SQL procedures, functions, packages, cursors and triggers support database operations and validation.
+- Auditing helps record selected database activities and rejected operations.
 
-## 4. Research Findings
+## 4. Dataset Research
+The Hotel Booking Demand dataset was used as a reference for booking-related data research and testing.
 
-- Tourism information needs organized records for visitors, destinations and services.
-- Booking records can support the management and analysis of tourism activities.
-- Relational database structures help organize related information and reduce duplication.
-- Oracle SQL and PL/SQL provide tools for database management, automation and reporting.
+The dataset contains hotel booking information. It is not an official dataset of Rwanda tourism statistics.
 
-## 5. Research Limitations and Gaps
+The VisitRwanda application uses sample records to demonstrate its database design and operations. These sample records should not be presented as official national tourism figures.
 
-- The project uses sample application records and does not represent the complete official Rwanda tourism dataset.
-- The Hotel Booking Demand dataset was used for booking-data research and testing, not as official Rwanda tourism statistics.
-- No claim is made that all official tourism statistics have been collected or integrated.
-- The proposed interactive Oracle APEX dashboard remains unimplemented.
+## 5. Technical Research
+Oracle documentation was used as a technical reference for database development, including:
+- SQL table creation and constraints.
+- PL/SQL programming.
+- Procedures, functions and packages.
+- Cursors and triggers.
+- Database auditing and validation.
 
-## 6. Technical Research
-
-Oracle documentation was used as a technical reference for database structures, SQL and PL/SQL development.
-
-Reference: https://docs.oracle.com/
+## 6. Research Limitations
+- The application uses sample tourism records rather than a complete official Rwanda tourism database.
+- The Hotel Booking Demand dataset represents hotel booking information, not Rwanda-specific tourism statistics.
+- Oracle Live SQL environment restrictions prevented personal PDB creation and separate database-user administration.
+- The proposed Oracle APEX dashboard was not implemented.
 
 ## 7. Conclusion
-
-The research informed the design of the VisitRwanda database, including its visitor, destination, tourism service, booking and tourism statistics tables.
-
-The project demonstrates a sample database implementation rather than a complete national tourism information system.
+The research informed the design and development of the VisitRwanda database. It provided background on tourism information management, booking data and Oracle database technologies. The findings supported the implementation of the five main database tables and related PL/SQL features.
