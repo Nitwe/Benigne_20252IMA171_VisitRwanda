@@ -136,4 +136,12 @@ Implementation and live database connection remain pending.
 
 ## 14. References
 
-Add the actual sources used for the dataset, database design, Oracle documentation, and other project research here in APA format.
+1. Oracle. (n.d.). *Oracle Database Documentation*. https://docs.oracle.com/en/database/
+
+2. Oracle. (n.d.). *Oracle Live SQL*. https://livesql.oracle.com/
+
+3. Wilson, R. (n.d.). *Hotel Booking Demand Dataset*. Kaggle. https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
+
+4. Object Management Group. (n.d.). *Business Process Model and Notation (BPMN)*. https://www.omg.org/spec/BPMN/
+
+5. GitHub. (n.d.). *GitHub Documentation*. https://docs.github.com/
