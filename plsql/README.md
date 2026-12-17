@@ -38,3 +38,21 @@ Exception handling is included in the procedures, functions, package subprograms
 
 ## 7. Transactions
 COMMIT is used after successful updates, while ROLLBACK is used when update procedures encounter errors.
+
+## 8. Phase VI: Security and Auditing
+
+The project implements security and auditing features to protect booking records and monitor denied database operations.
+
+### 8.1 Booking Security Trigger
+The `VR_BOOKING_SECURITY_TRG` trigger restricts INSERT, UPDATE, and DELETE operations on the BOOKINGS table during weekdays.
+
+### 8.2 Audit Logging
+The `VR_AUDIT_LOG` table stores records of denied booking operations, including the database user, date, operation, result, and details.
+
+The `VR_LOG_DENIED_ACTION` procedure uses an autonomous transaction to preserve audit records independently of the main transaction.
+
+### 8.3 SQL Injection Protection
+The `VR_SAFE_VISITOR_SEARCH` procedure uses a parameterized PL/SQL query to search visitor records safely.
+
+### 8.4 Environment Limitations
+Separate database-user privilege testing could not be completed because Oracle Live SQL restricts database administration privileges. The project therefore does not claim to demonstrate a separate-user access-control configuration.
