@@ -1,15 +1,11 @@
-# Phase III – Database Setup
+## Scripts and Execution Order
 
-This folder contains the SQL scripts for creating and configuring the VisitRwanda Oracle database.
+The following scripts are prepared for an Oracle environment with the required administrative privileges.
 
-## Scripts
-1. 01_create_pdb.sql – PDB creation.
-2. 02_create_user.sql – Administrator user configuration.
-3. 03_tablespaces.sql – Tablespace creation and configuration.
-4. 04_archive_log.sql – Archive logging verification and explanation.
-5. 05_verify.sql – Database verification queries.
+1. `01_create_pdb.sql` – Create and open the project pluggable database.
+2. `03_tablespaces.sql` – Create the data, index, and temporary tablespaces.
+3. `02_create_user.sql` – Configure the administrator account and tablespace quotas.
+4. `04_archive_log.sql` – Check the database archive logging mode.
+5. `05_verify.sql` – Verify the PDB, administrator account, tablespaces, and archive logging configuration.
 
-## Environment Limitation
-Oracle Live SQL uses a managed database environment and does not provide the SYSDBA privileges required to create an individual PDB or configure its tablespaces.
-
-The scripts are prepared for execution in an Oracle environment with the necessary administrative privileges. They have not been executed in such an environment.
+**Important:** These scripts have not been executed because Oracle Live SQL does not provide the required SYSDBA privileges. They are provided as implementation documentation, not evidence of a successfully configured PDB.
