@@ -23,7 +23,6 @@ The sample application records should not be interpreted as official Rwanda tour
 
 ### 5. Database Design
 The implemented database contains five main tables:
-
 1. VISITORS
 2. DESTINATIONS
 3. TOURISM_SERVICES
